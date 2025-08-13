@@ -333,24 +333,45 @@
   }
 }
 
-@utility dark-gradient {
-  @apply bg-gradient-to-b from-[#1A1C20] to-[#08090D];
+@utility modern-gradient {
+  @apply bg-gradient-to-br from-dark-200/90 via-dark-300/80 to-dark-400/90;
+}
+
+@utility modern-gradient-accent {
+  @apply bg-gradient-to-br from-dark-200/90 via-dark-300/80 to-dark-400/90;
+  background-image: linear-gradient(135deg, 
+    var(--color-dark-200) 0%,
+    var(--color-dark-300) 30%,
+    var(--color-primary-200)/10  60%,
+    var(--color-dark-400) 100%
+  );
+}
+
+@utility cta-gradient {
+  background: linear-gradient(135deg, 
+    var(--color-dark-200) 0%,
+    var(--color-dark-300) 20%,
+    var(--color-primary-200)/20 40%,
+    var(--color-accent-100)/20 60%,
+    var(--color-dark-300) 80%,
+    var(--color-dark-400) 100%
+  );
+}
+
+@utility electric-gradient {
+  @apply bg-gradient-to-br from-electric-100 via-primary-200 to-accent-100;
 }
 
 @utility border-gradient {
-  @apply bg-gradient-to-b from-[#4B4D4F] to-[#4B4D4F33];
+  background: linear-gradient(135deg, 
+    var(--color-primary-200), 
+    var(--color-accent-100), 
+    var(--color-electric-200)
+  );
 }
 
 @utility pattern {
   @apply bg-[url('/pattern.png')] bg-top bg-no-repeat;
-}
-
-@utility blue-gradient-dark {
-  @apply bg-gradient-to-b from-[#171532] to-[#08090D];
-}
-
-@utility blue-gradient {
-  @apply bg-gradient-to-l from-[#FFFFFF] to-[#CAC5FE];
 }
 
 @utility flex-center {
@@ -358,7 +379,19 @@
 }
 
 @utility animate-fadeIn {
-  animation: fadeIn 0.3s ease-in-out;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@utility animate-slideUp {
+  animation: slideUp 0.6s ease-out;
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@utility animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
 }
 
 @keyframes fadeIn {
