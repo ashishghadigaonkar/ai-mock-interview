@@ -11,14 +11,27 @@ const Layout = async ({ children }: { children: ReactNode }) => {
 
   return (
     <div className="root-layout">
-      <nav>
-        <Link href="/" className="flex items-center gap-2">
-          <Image src="/logo.svg" alt="MockMate Logo" width={38} height={32} />
-          <h2 className="text-primary-100">PrepWise</h2>
+      <nav className="flex items-center justify-between mb-8 p-6 rounded-2xl border border-glass-100 bg-dark-200/50 backdrop-blur-sm">
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="p-2 rounded-xl bg-gradient-to-r from-primary-200 to-accent-100 shadow-glow group-hover:shadow-glow-accent transition-all duration-300">
+            <Image src="/logo.svg" alt="PrepWise Logo" width={32} height={28} />
+          </div>
+          <h2 className="text-2xl font-bold bg-gradient-to-r from-primary-100 to-accent-100 bg-clip-text text-transparent">
+            PrepWise
+          </h2>
         </Link>
+        
+        <div className="flex items-center gap-4">
+          <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-dark-300/50 border border-glass-100">
+            <div className="w-2 h-2 rounded-full bg-success-100 animate-pulse"></div>
+            <span className="text-sm text-light-200">AI Ready</span>
+          </div>
+        </div>
       </nav>
 
-      {children}
+      <div className="animate-fadeIn">
+        {children}
+      </div>
     </div>
   );
 };
