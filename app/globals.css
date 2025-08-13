@@ -184,7 +184,7 @@
 
 @layer components {
   .btn-call {
-    @apply inline-block px-7 py-3 font-bold text-sm leading-5 text-white transition-colors duration-150 bg-success-100 border border-transparent rounded-full shadow-sm focus:outline-none focus:shadow-2xl active:bg-success-200 hover:bg-success-200 min-w-28 cursor-pointer items-center justify-center overflow-visible;
+    @apply inline-block px-7 py-3 font-bold text-sm leading-5 text-white transition-all duration-300 bg-success-100 border border-transparent rounded-full shadow-lg focus:outline-none focus:shadow-2xl active:bg-success-200 hover:bg-success-200 hover:scale-105 hover:shadow-xl min-w-28 cursor-pointer items-center justify-center overflow-visible;
 
     .span {
       @apply bg-success-100 h-[85%] w-[65%];
@@ -192,44 +192,47 @@
   }
 
   .btn-disconnect {
-    @apply inline-block px-7 py-3 text-sm font-bold leading-5 text-white transition-colors duration-150 bg-destructive-100 border border-transparent rounded-full shadow-sm focus:outline-none focus:shadow-2xl active:bg-destructive-200 hover:bg-destructive-200 min-w-28;
+    @apply inline-block px-7 py-3 text-sm font-bold leading-5 text-white transition-all duration-300 bg-destructive-100 border border-transparent rounded-full shadow-lg focus:outline-none focus:shadow-2xl active:bg-destructive-200 hover:bg-destructive-200 hover:scale-105 hover:shadow-xl min-w-28;
   }
 
   .btn-upload {
-    @apply flex min-h-14 w-full items-center justify-center gap-1.5 rounded-md;
+    @apply flex min-h-14 w-full items-center justify-center gap-1.5 rounded-xl bg-dark-200/50 backdrop-blur-sm border border-glass-100 hover:border-primary-200/50 transition-all duration-300;
   }
+  
   .btn-primary {
-    @apply w-fit !bg-primary-200 !text-dark-100 hover:!bg-primary-200/80 !rounded-full !font-bold px-5 cursor-pointer min-h-10;
+    @apply w-fit bg-gradient-to-r from-primary-200 to-primary-300 text-white hover:from-primary-300 hover:to-primary-400 rounded-full font-bold px-6 py-3 cursor-pointer min-h-10 transition-all duration-300 transform hover:scale-105 hover:shadow-button active:scale-95;
   }
+  
   .btn-secondary {
-    @apply w-fit !bg-dark-200 !text-primary-200 hover:!bg-dark-200/80 !rounded-full !font-bold px-5 cursor-pointer min-h-10;
+    @apply w-fit bg-gradient-to-r from-dark-200 to-dark-300 text-primary-200 hover:from-dark-300 hover:to-dark-400 border border-primary-200/30 hover:border-primary-200/60 rounded-full font-bold px-6 py-3 cursor-pointer min-h-10 transition-all duration-300 transform hover:scale-105 backdrop-blur-sm;
   }
 
   .btn-upload {
-    @apply bg-dark-200 rounded-full min-h-12 px-5 cursor-pointer border border-input  overflow-hidden;
+    @apply bg-dark-200/70 backdrop-blur-sm rounded-xl min-h-12 px-5 cursor-pointer border border-glass-100 hover:border-primary-200/50 transition-all duration-300 overflow-hidden;
   }
 
   .card-border {
-    @apply border-gradient p-0.5 rounded-2xl w-fit;
+    @apply p-0.5 rounded-2xl w-fit relative;
+    background: linear-gradient(135deg, var(--color-primary-200), var(--color-accent-100), var(--color-electric-200));
   }
 
   .card {
-    @apply dark-gradient rounded-2xl min-h-full;
+    @apply modern-gradient rounded-2xl min-h-full backdrop-blur-sm border border-glass-100;
   }
 
   .form {
     @apply w-full;
 
     .label {
-      @apply !text-light-100 !font-normal;
+      @apply !text-light-200 !font-medium transition-colors duration-200;
     }
 
     .input {
-      @apply !bg-dark-200 !rounded-full !min-h-12 !px-5 placeholder:!text-light-100;
+      @apply !bg-dark-200/70 !backdrop-blur-sm !rounded-xl !min-h-12 !px-5 placeholder:!text-light-400 !border !border-glass-100 focus:!border-primary-200/60 transition-all duration-300;
     }
 
     .btn {
-      @apply !w-full !bg-primary-200 !text-dark-100 hover:!bg-primary-200/80 !rounded-full !min-h-10 !font-bold !px-5 cursor-pointer;
+      @apply !w-full !bg-gradient-to-r !from-primary-200 !to-primary-300 !text-white hover:!from-primary-300 hover:!to-primary-400 !rounded-xl !min-h-12 !font-bold !px-5 cursor-pointer transition-all duration-300 transform hover:scale-[1.02] hover:shadow-button;
     }
   }
 
@@ -241,14 +244,14 @@
     }
 
     .card-interviewer {
-      @apply flex-center flex-col gap-2 p-7 h-[400px] blue-gradient-dark rounded-lg border-2 border-primary-200/50 flex-1 sm:basis-1/2 w-full;
+      @apply flex-center flex-col gap-2 p-7 h-[400px] modern-gradient-accent rounded-2xl border border-primary-200/30 shadow-glow flex-1 sm:basis-1/2 w-full backdrop-blur-sm;
     }
 
     .avatar {
-      @apply z-10 flex items-center justify-center blue-gradient rounded-full size-[120px] relative;
+      @apply z-10 flex items-center justify-center electric-gradient rounded-full size-[120px] relative shadow-glow;
 
       .animate-speak {
-        @apply absolute inline-flex size-5/6 animate-ping rounded-full bg-primary-200 opacity-75;
+        @apply absolute inline-flex size-5/6 animate-pulse rounded-full bg-primary-200 opacity-75;
       }
     }
 
@@ -257,18 +260,19 @@
     }
 
     .card-content {
-      @apply flex flex-col gap-2 justify-center items-center p-7 dark-gradient rounded-2xl min-h-full;
+      @apply flex flex-col gap-2 justify-center items-center p-7 modern-gradient rounded-2xl min-h-full backdrop-blur-sm;
     }
   }
 
   .transcript-border {
-    @apply border-gradient p-0.5 rounded-2xl w-full;
+    @apply p-0.5 rounded-2xl w-full;
+    background: linear-gradient(135deg, var(--color-primary-200), var(--color-accent-100));
 
     .transcript {
-      @apply dark-gradient rounded-2xl  min-h-12 px-5 py-3 flex items-center justify-center;
+      @apply modern-gradient rounded-2xl min-h-12 px-5 py-3 flex items-center justify-center backdrop-blur-sm;
 
       p {
-        @apply text-lg text-center text-white;
+        @apply text-lg text-center text-light-100;
       }
     }
   }
@@ -290,31 +294,42 @@
   }
 
   .card-cta {
-    @apply flex flex-row blue-gradient-dark rounded-3xl px-16 py-6 items-center justify-between max-sm:px-4;
+    @apply flex flex-row cta-gradient rounded-3xl px-16 py-8 items-center justify-between max-sm:px-6 border border-primary-200/20 shadow-glow-accent backdrop-blur-sm relative overflow-hidden;
+  }
+  
+  .card-cta::before {
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-glass-300 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500;
+    content: '';
+    animation: shimmer 3s infinite;
   }
 
   .interviews-section {
-    @apply flex flex-wrap gap-4 max-lg:flex-col w-full items-stretch;
+    @apply flex flex-wrap gap-6 max-lg:flex-col w-full items-stretch;
   }
 
   .interview-text {
-    @apply text-lg text-center text-white;
+    @apply text-lg text-center text-light-100;
   }
 
   .progress {
-    @apply h-1.5 text-[5px] font-bold bg-primary-200 rounded-full flex-center;
+    @apply h-2 text-[5px] font-bold bg-gradient-to-r from-primary-200 to-accent-100 rounded-full flex-center shadow-inner;
   }
 
   .tech-tooltip {
-    @apply absolute bottom-full mb-1 hidden group-hover:flex px-2 py-1 text-xs text-white bg-gray-700 rounded-md shadow-md;
+    @apply absolute bottom-full mb-2 hidden group-hover:flex px-3 py-2 text-xs text-light-100 bg-dark-200/90 backdrop-blur-sm rounded-lg shadow-lg border border-glass-100;
   }
 
   .card-interview {
-    @apply dark-gradient rounded-2xl min-h-full flex flex-col p-6 relative overflow-hidden gap-10 justify-between;
+    @apply modern-gradient rounded-2xl min-h-full flex flex-col p-6 relative overflow-hidden gap-8 justify-between backdrop-blur-sm border border-glass-100 hover:border-primary-200/50 transition-all duration-500 hover:shadow-card hover:scale-[1.02] group;
 
     .badge-text {
       @apply text-sm font-semibold capitalize;
     }
+  }
+  
+  .card-interview::before {
+    @apply absolute inset-0 bg-gradient-to-br from-primary-200/10 via-transparent to-accent-100/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500;
+    content: '';
   }
 }
 
