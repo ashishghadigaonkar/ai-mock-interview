@@ -162,23 +162,68 @@
   * {
     @apply border-border outline-ring/50;
   }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
   body {
     @apply bg-background text-foreground;
+    background-image: 
+      radial-gradient(circle at 20% 50%, var(--color-primary-200)/10 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, var(--color-accent-100)/10 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, var(--color-electric-100)/10 0%, transparent 50%);
   }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-300;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-primary-200 to-accent-100 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply from-primary-300 to-accent-200;
+  }
+  
   p {
-    @apply text-light-100;
+    @apply text-light-200;
   }
+  
+  h1 {
+    @apply text-4xl font-bold text-light-100;
+  }
+  
   h2 {
-    @apply text-3xl font-semibold;
+    @apply text-3xl font-semibold text-light-100;
   }
+  
   h3 {
-    @apply text-2xl font-semibold;
+    @apply text-2xl font-semibold text-light-100;
   }
+  
   ul {
     @apply list-disc list-inside;
   }
+  
   li {
-    @apply text-light-100;
+    @apply text-light-200;
+  }
+  
+  /* Selection styling */
+  ::selection {
+    @apply bg-primary-200/30 text-light-100;
+  }
+  
+  /* Focus styles */
+  *:focus-visible {
+    @apply ring-2 ring-primary-200/50 ring-offset-2 ring-offset-dark-100;
   }
 }
 
