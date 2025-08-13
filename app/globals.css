@@ -158,241 +158,213 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  
-  html {
-    scroll-behavior: smooth;
-  }
-  
-  body {
-    @apply bg-background text-foreground;
-    background-image: 
-      radial-gradient(circle at 20% 50%, var(--color-primary-200)/10 0%, transparent 50%),
-      radial-gradient(circle at 80% 20%, var(--color-accent-100)/10 0%, transparent 50%),
-      radial-gradient(circle at 40% 80%, var(--color-electric-100)/10 0%, transparent 50%);
-  }
-  
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  
-  ::-webkit-scrollbar-track {
-    @apply bg-dark-300;
-  }
-  
-  ::-webkit-scrollbar-thumb {
-    @apply bg-gradient-to-b from-primary-200 to-accent-100 rounded-full;
-  }
-  
-  ::-webkit-scrollbar-thumb:hover {
-    @apply from-primary-300 to-accent-200;
-  }
-  
-  p {
-    @apply text-light-200;
-  }
-  
-  h1 {
-    @apply text-4xl font-bold text-light-100;
-  }
-  
-  h2 {
-    @apply text-3xl font-semibold text-light-100;
-  }
-  
-  h3 {
-    @apply text-2xl font-semibold text-light-100;
-  }
-  
-  ul {
-    @apply list-disc list-inside;
-  }
-  
-  li {
-    @apply text-light-200;
-  }
-  
-  /* Selection styling */
-  ::selection {
-    @apply bg-primary-200/30 text-light-100;
-  }
-  
-  /* Focus styles */
-  *:focus-visible {
-    @apply ring-2 ring-primary-200/50 ring-offset-2 ring-offset-dark-100;
-  }
+/* Basic Styles */
+* {
+  border-color: var(--color-border);
+  outline-color: var(--color-ring);
+  outline-offset: 2px;
 }
 
-@layer components {
-  .btn-call {
-    @apply inline-block px-7 py-3 font-bold text-sm leading-5 text-white transition-all duration-300 bg-success-100 border border-transparent rounded-full shadow-lg focus:outline-none focus:shadow-2xl active:bg-success-200 hover:bg-success-200 hover:scale-105 hover:shadow-xl min-w-28 cursor-pointer items-center justify-center overflow-visible;
-
-    .span {
-      @apply bg-success-100 h-[85%] w-[65%];
-    }
-  }
-
-  .btn-disconnect {
-    @apply inline-block px-7 py-3 text-sm font-bold leading-5 text-white transition-all duration-300 bg-destructive-100 border border-transparent rounded-full shadow-lg focus:outline-none focus:shadow-2xl active:bg-destructive-200 hover:bg-destructive-200 hover:scale-105 hover:shadow-xl min-w-28;
-  }
-
-  .btn-upload {
-    @apply flex min-h-14 w-full items-center justify-center gap-1.5 rounded-xl bg-dark-200/50 backdrop-blur-sm border border-glass-100 hover:border-primary-200/50 transition-all duration-300;
-  }
-  
-  .btn-primary {
-    @apply w-fit bg-gradient-to-r from-primary-200 to-primary-300 text-white hover:from-primary-300 hover:to-primary-400 rounded-full font-bold px-6 py-3 cursor-pointer min-h-10 transition-all duration-300 transform hover:scale-105 hover:shadow-button active:scale-95;
-  }
-  
-  .btn-secondary {
-    @apply w-fit bg-gradient-to-r from-dark-200 to-dark-300 text-primary-200 hover:from-dark-300 hover:to-dark-400 border border-primary-200/30 hover:border-primary-200/60 rounded-full font-bold px-6 py-3 cursor-pointer min-h-10 transition-all duration-300 transform hover:scale-105 backdrop-blur-sm;
-  }
-
-  .btn-upload {
-    @apply bg-dark-200/70 backdrop-blur-sm rounded-xl min-h-12 px-5 cursor-pointer border border-glass-100 hover:border-primary-200/50 transition-all duration-300 overflow-hidden;
-  }
-
-  .card-border {
-    @apply p-0.5 rounded-2xl w-fit relative;
-    background: linear-gradient(135deg, var(--color-primary-200), var(--color-accent-100), var(--color-electric-200));
-  }
-
-  .card {
-    @apply modern-gradient rounded-2xl min-h-full backdrop-blur-sm border border-glass-100;
-  }
-
-  .form {
-    @apply w-full;
-
-    .label {
-      @apply !text-light-200 !font-medium transition-colors duration-200;
-    }
-
-    .input {
-      @apply !bg-dark-200/70 !backdrop-blur-sm !rounded-xl !min-h-12 !px-5 placeholder:!text-light-400 !border !border-glass-100 focus:!border-primary-200/60 transition-all duration-300;
-    }
-
-    .btn {
-      @apply !w-full !bg-gradient-to-r !from-primary-200 !to-primary-300 !text-white hover:!from-primary-300 hover:!to-primary-400 !rounded-xl !min-h-12 !font-bold !px-5 cursor-pointer transition-all duration-300 transform hover:scale-[1.02] hover:shadow-button;
-    }
-  }
-
-  .call-view {
-    @apply flex sm:flex-row flex-col gap-10 items-center justify-between w-full;
-
-    h3 {
-      @apply text-center text-primary-100 mt-5;
-    }
-
-    .card-interviewer {
-      @apply flex-center flex-col gap-2 p-7 h-[400px] modern-gradient-accent rounded-2xl border border-primary-200/30 shadow-glow flex-1 sm:basis-1/2 w-full backdrop-blur-sm;
-    }
-
-    .avatar {
-      @apply z-10 flex items-center justify-center electric-gradient rounded-full size-[120px] relative shadow-glow;
-
-      .animate-speak {
-        @apply absolute inline-flex size-5/6 animate-pulse rounded-full bg-primary-200 opacity-75;
-      }
-    }
-
-    .card-border {
-      @apply border-gradient p-0.5 rounded-2xl flex-1 sm:basis-1/2 w-full h-[400px] max-md:hidden;
-    }
-
-    .card-content {
-      @apply flex flex-col gap-2 justify-center items-center p-7 modern-gradient rounded-2xl min-h-full backdrop-blur-sm;
-    }
-  }
-
-  .transcript-border {
-    @apply p-0.5 rounded-2xl w-full;
-    background: linear-gradient(135deg, var(--color-primary-200), var(--color-accent-100));
-
-    .transcript {
-      @apply modern-gradient rounded-2xl min-h-12 px-5 py-3 flex items-center justify-center backdrop-blur-sm;
-
-      p {
-        @apply text-lg text-center text-light-100;
-      }
-    }
-  }
-
-  .section-feedback {
-    @apply flex flex-col gap-8 max-w-5xl mx-auto max-sm:px-4 text-lg leading-7;
-
-    .buttons {
-      @apply flex w-full justify-evenly gap-4 max-sm:flex-col max-sm:items-center;
-    }
-  }
-
-  .auth-layout {
-    @apply flex items-center justify-center mx-auto max-w-7xl min-h-screen max-sm:px-4 max-sm:py-8;
-  }
-
-  .root-layout {
-    @apply flex mx-auto max-w-7xl flex-col gap-12 my-12 px-16 max-sm:px-4 max-sm:my-8;
-  }
-
-  .card-cta {
-    @apply flex flex-row cta-gradient rounded-3xl px-16 py-8 items-center justify-between max-sm:px-6 border border-primary-200/20 shadow-glow-accent backdrop-blur-sm relative overflow-hidden;
-  }
-  
-  .card-cta::before {
-    @apply absolute inset-0 bg-gradient-to-r from-transparent via-glass-300 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500;
-    content: '';
-    animation: shimmer 3s infinite;
-  }
-
-  .interviews-section {
-    @apply flex flex-wrap gap-6 max-lg:flex-col w-full items-stretch;
-  }
-
-  .interview-text {
-    @apply text-lg text-center text-light-100;
-  }
-
-  .progress {
-    @apply h-2 text-[5px] font-bold bg-gradient-to-r from-primary-200 to-accent-100 rounded-full flex-center shadow-inner;
-  }
-
-  .tech-tooltip {
-    @apply absolute bottom-full mb-2 hidden group-hover:flex px-3 py-2 text-xs text-light-100 bg-dark-200/90 backdrop-blur-sm rounded-lg shadow-lg border border-glass-100;
-  }
-
-  .card-interview {
-    @apply modern-gradient rounded-2xl min-h-full flex flex-col p-6 relative overflow-hidden gap-8 justify-between backdrop-blur-sm border border-glass-100 hover:border-primary-200/50 transition-all duration-500 hover:shadow-card hover:scale-[1.02] group;
-
-    .badge-text {
-      @apply text-sm font-semibold capitalize;
-    }
-  }
-  
-  .card-interview::before {
-    @apply absolute inset-0 bg-gradient-to-br from-primary-200/10 via-transparent to-accent-100/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500;
-    content: '';
-  }
+html {
+  scroll-behavior: smooth;
 }
 
-@utility modern-gradient {
-  @apply bg-gradient-to-br from-dark-200/90 via-dark-300/80 to-dark-400/90;
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  background-image: 
+    radial-gradient(circle at 20% 50%, var(--color-primary-200)/10 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, var(--color-accent-100)/10 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, var(--color-electric-100)/10 0%, transparent 50%);
 }
 
-@utility modern-gradient-accent {
-  @apply bg-gradient-to-br from-dark-200/90 via-dark-300/80 to-dark-400/90;
-  background-image: linear-gradient(135deg, 
-    var(--color-dark-200) 0%,
-    var(--color-dark-300) 30%,
-    var(--color-primary-200)/10  60%,
-    var(--color-dark-400) 100%
-  );
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-@utility cta-gradient {
+::-webkit-scrollbar-track {
+  background-color: var(--color-dark-300);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--color-primary-200), var(--color-accent-100));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--color-primary-300), var(--color-accent-200));
+}
+
+p {
+  color: var(--color-light-200);
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-light-100);
+}
+
+h2 {
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: var(--color-light-100);
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-light-100);
+}
+
+ul {
+  list-style-type: disc;
+  list-style-position: inside;
+}
+
+li {
+  color: var(--color-light-200);
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-light-100);
+  opacity: 0.3;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--color-primary-200);
+  outline-offset: 2px;
+}
+
+/* Component Classes - using standard CSS since Tailwind CSS 4 doesn't support @layer in the same way */
+
+/* Buttons */
+.btn-call {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: var(--color-success-100);
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  min-width: 7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-call:hover {
+  background-color: var(--color-success-200);
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+  width: fit-content;
+  background: linear-gradient(to right, var(--color-primary-200), var(--color-primary-300));
+  color: white;
+  border-radius: 9999px;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  min-height: 2.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(to right, var(--color-primary-300), var(--color-primary-400));
+  transform: scale(1.05);
+  box-shadow: var(--shadow-button);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.btn-secondary {
+  width: fit-content;
+  background: linear-gradient(to right, var(--color-dark-200), var(--color-dark-300));
+  color: var(--color-primary-200);
+  border: 1px solid var(--color-primary-200);
+  border-radius: 9999px;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  min-height: 2.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(to right, var(--color-dark-300), var(--color-dark-400));
+  border-color: var(--color-primary-200);
+  transform: scale(1.05);
+}
+
+/* Cards */
+.card-border {
+  padding: 0.125rem;
+  border-radius: 1rem;
+  width: fit-content;
+  position: relative;
+  background: linear-gradient(135deg, var(--color-primary-200), var(--color-accent-100), var(--color-electric-200));
+}
+
+.card-interview {
+  background: linear-gradient(to bottom right, var(--color-dark-200), var(--color-dark-300), var(--color-dark-400));
+  border-radius: 1rem;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  gap: 2rem;
+  justify-content: space-between;
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-glass-100);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-interview:hover {
+  border-color: var(--color-primary-200);
+  box-shadow: var(--shadow-card);
+  transform: scale(1.02);
+}
+
+.card-interview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, var(--color-primary-200)/10, transparent, var(--color-accent-100)/10);
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-interview:hover::before {
+  opacity: 1;
+}
+
+.badge-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* CTA Card */
+.card-cta {
+  display: flex;
+  flex-direction: row;
   background: linear-gradient(135deg, 
     var(--color-dark-200) 0%,
     var(--color-dark-300) 20%,
@@ -401,44 +373,79 @@
     var(--color-dark-300) 80%,
     var(--color-dark-400) 100%
   );
+  border-radius: 1.5rem;
+  padding: 2rem 4rem;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--color-primary-200);
+  box-shadow: var(--shadow-glow-accent);
+  backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
 }
 
-@utility electric-gradient {
-  @apply bg-gradient-to-br from-electric-100 via-primary-200 to-accent-100;
+@media (max-width: 640px) {
+  .card-cta {
+    padding: 1.5rem;
+  }
 }
 
-@utility border-gradient {
-  background: linear-gradient(135deg, 
-    var(--color-primary-200), 
-    var(--color-accent-100), 
-    var(--color-electric-200)
-  );
+.card-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent, var(--color-glass-300), transparent);
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: shimmer 3s infinite;
 }
 
-@utility pattern {
-  @apply bg-[url('/pattern.png')] bg-top bg-no-repeat;
+.card-cta:hover::before {
+  opacity: 1;
 }
 
-@utility flex-center {
-  @apply flex items-center justify-center;
+/* Layout */
+.root-layout {
+  display: flex;
+  margin: 0 auto;
+  max-width: 80rem;
+  flex-direction: column;
+  gap: 3rem;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+  padding: 0 4rem;
 }
 
-@utility animate-fadeIn {
-  animation: fadeIn 0.5s ease-out;
+@media (max-width: 640px) {
+  .root-layout {
+    padding: 0 1rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
 }
 
-@utility animate-slideUp {
-  animation: slideUp 0.6s ease-out;
+.interviews-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  width: 100%;
+  align-items: stretch;
 }
 
-@utility animate-float {
-  animation: float 6s ease-in-out infinite;
+@media (max-width: 1024px) {
+  .interviews-section {
+    flex-direction: column;
+  }
 }
 
-@utility animate-glow {
-  animation: glow 2s ease-in-out infinite alternate;
+/* Utilities */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+/* Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -470,15 +477,6 @@
   }
 }
 
-@keyframes glow {
-  from {
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
-  }
-  to {
-    box-shadow: 0 0 30px rgba(168, 85, 247, 0.8);
-  }
-}
-
 @keyframes shimmer {
   0% {
     transform: translateX(-100%);
@@ -488,11 +486,21 @@
   }
 }
 
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(6, 182, 212, 0.8);
-  }
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.6s ease-out;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pattern background */
+.pattern {
+  background-image: url('/pattern.png');
+  background-position: top;
+  background-repeat: no-repeat;
 }
