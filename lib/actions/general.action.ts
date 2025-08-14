@@ -97,23 +97,29 @@ export async function getLatestInterviews(
   
   if (!userId) return [];
 
-  // Simplified query to avoid composite index requirement
-  const interviews = await db
-    .collection("interviews")
-    .where("finalized", "==", true)
-    .orderBy("createdAt", "desc")
-    .limit(limit)
-    .get();
+  try {
+    // Simple query without complex indexing requirements
+    const interviews = await db
+      .collection("interviews")
+      .where("finalized", "==", true)
+      .limit(limit * 2) // Get more to account for filtering
+      .get();
 
-  // Filter out current user's interviews in code
-  const filteredInterviews = interviews.docs
-    .filter(doc => doc.data().userId !== userId)
-    .map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-    })) as Interview[];
+    // Filter and sort in memory
+    const filteredInterviews = interviews.docs
+      .map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }))
+      .filter((interview: any) => interview.userId !== userId)
+      .sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .slice(0, limit) as Interview[];
 
-  return filteredInterviews;
+    return filteredInterviews;
+  } catch (error) {
+    console.error("Error fetching latest interviews:", error);
+    return [];
+  }
 }
 
 export async function getInterviewsByUserId(
