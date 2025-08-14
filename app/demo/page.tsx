@@ -133,7 +133,7 @@ export default function DemoPage() {
               </svg>
             </div>
             <h2 className="text-2xl font-bold bg-gradient-to-r from-primary-100 to-accent-100 bg-clip-text text-transparent">
-              PrepWise
+              Nervio
             </h2>
           </div>
           
