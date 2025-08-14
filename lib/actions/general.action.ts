@@ -127,14 +127,23 @@ export async function getInterviewsByUserId(
 ): Promise<Interview[] | null> {
   if (!userId) return [];
 
-  const interviews = await db
-    .collection("interviews")
-    .where("userId", "==", userId)
-    .orderBy("createdAt", "desc")
-    .get();
+  try {
+    const interviews = await db
+      .collection("interviews")
+      .where("userId", "==", userId)
+      .get();
 
-  return interviews.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  })) as Interview[];
+    // Sort in memory to avoid index requirements
+    const sortedInterviews = interviews.docs
+      .map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }))
+      .sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()) as Interview[];
+
+    return sortedInterviews;
+  } catch (error) {
+    console.error("Error fetching user interviews:", error);
+    return [];
+  }
 }
