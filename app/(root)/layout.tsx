@@ -17,7 +17,7 @@ const Layout = async ({ children }: { children: ReactNode }) => {
             <Image src="/logo.svg" alt="Nervio Logo" width={32} height={28} />
           </div>
           <h2 className="text-2xl font-bold bg-gradient-to-r from-primary-100 to-accent-100 bg-clip-text text-transparent">
-            PrepWise
+            Nervio
           </h2>
         </Link>
         
