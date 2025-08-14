@@ -92,7 +92,10 @@ const AuthForm = ({ type }: { type: FormType }) => {
         }
 
         toast.success("Signed in successfully.");
-        router.push("/");
+        
+        // Use window.location.href for full page reload to avoid race condition
+        // with server-side authentication check
+        window.location.href = "/";
       }
     } catch (error) {
       console.log(error);
