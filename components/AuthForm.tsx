@@ -81,13 +81,21 @@ const AuthForm = ({ type }: { type: FormType }) => {
           return;
         }
 
-        await signIn({
+        const result = await signIn({
           email,
           idToken,
         });
 
+        if (!result.success) {
+          toast.error(result.message);
+          return;
+        }
+
         toast.success("Signed in successfully.");
-        router.push("/");
+        
+        // Use window.location.href for full page reload to avoid race condition
+        // with server-side authentication check
+        window.location.href = "/";
       }
     } catch (error) {
       console.log(error);
@@ -101,8 +109,8 @@ const AuthForm = ({ type }: { type: FormType }) => {
     <div className="card-border lg:min-w-[566px]">
       <div className="flex flex-col gap-6 card py-14 px-10">
         <div className="flex flex-row gap-2 justify-center">
-          <Image src="/logo.svg" alt="logo" height={32} width={38} />
-          <h2 className="text-primary-100">PrepWise</h2>
+          <Image src="/logo.svg" alt="logo" height={32} width={38} style={{ width: 'auto', height: 'auto' }} />
+          <h2 className="text-primary-100">Nervio</h2>
         </div>
 
         <h3>Practice job interviews with AI</h3>
